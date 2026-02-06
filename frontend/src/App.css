@@ -1,34 +1,155 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* CucinaMed - Mediterranean Recipe App Styles */
+
+/* Hero Section */
+.hero-gradient {
+    background: linear-gradient(135deg, hsl(40 20% 98%) 0%, hsl(40 30% 95%) 100%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
+/* Recipe Card Hover Effects */
+.recipe-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Image Zoom on Hover */
+.image-zoom {
+    overflow: hidden;
+}
+
+.image-zoom img {
+    transition: transform 0.5s ease;
+}
+
+.image-zoom:hover img {
+    transform: scale(1.08);
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Cuisine Badge */
+.cuisine-badge-greek {
+    background: linear-gradient(135deg, hsl(196 35% 26%) 0%, hsl(196 45% 35%) 100%);
+}
+
+.cuisine-badge-italian {
+    background: linear-gradient(135deg, hsl(13 65% 54%) 0%, hsl(13 75% 60%) 100%);
+}
+
+/* Difficulty Indicators */
+.difficulty-easy {
+    color: hsl(120 40% 45%);
+}
+
+.difficulty-medium {
+    color: hsl(40 80% 50%);
+}
+
+.difficulty-hard {
+    color: hsl(0 65% 50%);
+}
+
+/* Search Input Focus */
+.search-input:focus {
+    box-shadow: 0 0 0 3px hsl(13 65% 54% / 0.2);
+}
+
+/* Category Card Overlay */
+.category-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+/* Sticky Ingredients Panel */
+.sticky-panel {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+/* Step Numbers */
+.step-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: hsl(13 65% 54% / 0.15);
+    line-height: 1;
+}
+
+/* Heart Animation */
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.heart-pulse {
+    animation: heartPulse 0.3s ease-in-out;
+}
+
+/* Loading Skeleton */
+.skeleton {
+    background: linear-gradient(90deg, hsl(40 20% 94%) 25%, hsl(40 20% 90%) 50%, hsl(40 20% 94%) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Navigation Active State */
+.nav-active {
+    position: relative;
+}
+
+.nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: hsl(13 65% 54%);
+    border-radius: 1px;
+}
+
+/* Bento Grid Layout */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.bento-item-wide {
+    grid-column: span 2;
+}
+
+.bento-item-tall {
+    grid-row: span 2;
+}
+
+@media (max-width: 1024px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
-
-.App-link {
-    color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+@media (max-width: 640px) {
+    .bento-grid {
+        grid-template-columns: 1fr;
     }
-    to {
-        transform: rotate(360deg);
+    
+    .bento-item-wide,
+    .bento-item-tall {
+        grid-column: span 1;
+        grid-row: span 1;
     }
 }
